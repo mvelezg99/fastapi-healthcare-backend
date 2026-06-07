@@ -1,0 +1,68 @@
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+# Desactivar modo paquete para apps/APIs (Evita errores de estructura rígida)
+package-mode = false
+
+[project]
+name = "fastapi-healthcare-backend"
+version = "0.1.0"
+description = "Clinical backend for ABA Therapy Clinics built with FastAPI, PostgreSQL, and Celery."
+readme = "README.md"
+requires-python = ">=3.12,<4.0"
+authors = [
+    { name = "Miguel Velez", email = "mvelezg99@gmail.com" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Framework :: FastAPI",
+    "Operating System :: OS Independent",
+]
+
+# 👇 Dependencias de Producción (Manejadas por Poetry de forma moderna)
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+# 👇 Dependencias de Desarrollo unificadas en la sintaxis estándar de Poetry
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.4.0"
+pre-commit = "^3.7.0"
+taskipy = "^1.14.1"
+
+[tool.ruff]
+src = ["app"]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (errores de lógica/variables no usadas)
+    "I",   # import sorting (isort nativo)
+    "B",   # flake8-bugbear (bugs comunes)
+    "UP",  # pyupgrade (fuerza sintaxis moderna de Python)
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.taskipy.tasks]
+# El equivalente a npm run start
+start = "uvicorn app.main:app --reload"
+
+# El equivalente a npm run lint
+lint = "ruff check app"
+
+# El equivalente a npm run format
+format = "ruff format app"
+
+# El equivalente a npm run test (lo usaremos más adelante)
+test = "pytest --cov=app"
